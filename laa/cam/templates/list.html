@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>list</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>       
+
+</head>
+<body>
+    <nav class="bg-gray-800 text-white py-3 px-4 flex items-center justify-between">
+    <a class="font-bold text-xl tracking-tight" href="#">My Site</a>
+    <div class="flex items-center">
+        <a class="text-sm px-4 py-2 leading-none rounded-full hover:bg-gray-700" href="{% url 'list' %}">List</a>
+        <a class="text-sm px-4 py-2 leading-none rounded-full hover:bg-gray-700" href="{% url 'viewPage' selected.id}">Detail</a>
+        
+    </div>
+</nav>
+<br>
+    <a href="/student"
+        class="inline-block px-3 py-2 bg-blue-500 text-white text-sm rounded shadow hover:bg-blue-600 transition">Add
+        student</a>
+    <div class="flex flex-col">
+        <div class="overflow-x-auto sm:-mx-6 lg:-mx-8">
+            <div class="py-2 inline-block min-w-full sm:px-6 lg:px-8">
+                <div class="overflow-hidden">
+                    <table class="min-w-full">
+                        <thead class="border-b">
+                            <tr>
+                                <th scope="col" class="text-sm font-medium text-gray-900 px-6 py-4 text-left">#</th>
+                                <th scope="col" class="text-sm font-medium text-gray-900 px-6 py-4 text-left">Name</th>
+                                <th scope="col" class="text-sm font-medium text-gray-900 px-6 py-4 text-left">Student_id</th>
+                                <th scope="col" class="text-sm font-medium text-gray-900 px-6 py-4 text-left">presence_status</th>
+                                <th scope="col" class="text-sm font-medium text-gray-900 px-6 py-4 text-left">Date</th>
+                                <th scope="col" class="text-sm font-medium text-gray-900 px-6 py-4 text-left">Actions</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in all_student_details %}
+                            <tr class="border-b">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ student.id }}</td>
+                                <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">{{ student.name }}</td>
+                                <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">{{ student.student_id }}</td>
+                                <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">{{ student.presence_status }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ student.date }}</td>
+                                <td class="flex gap-2 text-xs">
+                                    <a href="/view/{{student.id}}" class="text-xs text-green-500">View</a>
+                                    <a href="/delete/{{student.id}}" class="text-xs text-red-500">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

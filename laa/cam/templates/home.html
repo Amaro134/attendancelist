@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>form</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> 
+  </head>
+  <body>
+    <nav class="bg-gray-800 text-white py-3 px-4 flex items-center justify-between">
+    <a class="font-bold text-xl tracking-tight" href="#">My Site</a>
+    <div class="flex items-center space-x-2">
+        <a class="text-sm px-4 py-2 leading-none rounded-full hover:bg-gray-700" href="{% url 'list' %}">List</a>
+
+        {% for student in students %}
+            <a class="text-sm px-4 py-2 leading-none rounded-full hover:bg-gray-700" 
+               href="{% url 'viewPage' student.id %}">
+               Details: {{ student.name }}
+            </a>
+        {% endfor %}
+    </div>
+</nav>
+
+    <div
+      class="max-w-md mx-auto mt-10 bg-white shadow-lg rounded-lg overflow-hidden"
+    >
+      <div
+        class="text-2xl py-4 px-6 bg-gray-900 text-white text-center font-bold uppercase"
+      >
+        ATTENDANCE FORM
+      </div>
+
+      <!-- This form tag uses the Fabform.io service as its form backend to handle form submissions. 
+     The "action" attribute specifies the endpoint URL provided by Fabform.io, where form data 
+     will be sent using the POST method. -->
+      <form action="" method="post" class="py-4 px-6">
+        {% csrf_token %}
+        <div class="mb-4">
+          <label class="block text-gray-700 font-bold mb-2" for="name">
+            Name
+          </label>
+          <input
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            name="name"
+            type="text"
+            placeholder="Enter your name"
+          />
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-bold mb-2" for="student_id">
+            Student_id
+          </label>
+          <input
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            name="student_id"
+            type="text"
+            placeholder="Enter your student_id"
+          />
+        </div>
+        <div class="mb-4">
+            <label for="presence_status" class="block text-gray-700 font-medium mb-2">presence_status</label>
+            <select id="presence_status" name="presence_status"
+                class="border border-gray-400 p-2 w-full rounded-lg focus:outline-none focus:border-blue-400" required>
+                <option value="">Select </option>
+                <option value="True">Present</option>
+                <option value="False">Absent</option>
+            
+            </select>
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-bold mb-2" for="date">
+            Date
+          </label>
+          <input
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            name="date"
+            type="date"
+            placeholder="Select a date"
+          />
+        </div>
+        <div class="flex items-center justify-center mb-4">
+          <button
+            class="bg-gray-900 text-white py-2 px-4 rounded hover:bg-gray-800 focus:outline-none focus:shadow-outline"
+            type="submit"
+          >
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
